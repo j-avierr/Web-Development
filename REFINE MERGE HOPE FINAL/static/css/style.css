@@ -1,0 +1,556 @@
+/* Custom styles for RFQ Smart Merge System */
+
+:root {
+    --primary-blue: #1e3a8a;      /* Deep blue */
+    --secondary-blue: #3b82f6;     /* Bright blue */
+    --light-blue: #60a5fa;         /* Light blue */
+    --accent-blue: #2563eb;        /* Accent blue */
+    --dark-gray: #1f2937;          /* Almost black */
+    --medium-gray: #4b5563;        /* Medium gray */
+    --light-gray: #e5e7eb;         /* Light gray */
+    --white: #ffffff;
+    --off-white: #f9fafb;
+    --success-color: #3b82f6;      /* Blue instead of green */
+    --info-color: #60a5fa;
+    --warning-color: #3b82f6;      /* Blue for warnings */
+    --danger-color: #1e3a8a;       /* Dark blue for danger */
+}
+
+/* Body and General Styling - Team Standard */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: var(--dark-gray);
+}
+
+.content-wrapper {
+    flex: 1 0 auto;
+}
+
+/* Footer Styling - Team Standard */
+.footer {
+    flex-shrink: 0;
+    background-color: #212529;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Navbar Styling - Team Standard */
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-nav .dropdown-toggle {
+    color: #e0e0e0 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+    color: #f5f5f5 !important;
+}
+
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Enhancements */
+.card {
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: var(--white);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.1) !important;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    font-weight: 600;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+/* Blue themed card headers */
+.card-header.bg-primary {
+    background-color: var(--primary-blue) !important;
+    color: var(--white) !important;
+}
+
+.card-header.bg-info {
+    background-color: var(--secondary-blue) !important;
+    color: var(--white) !important;
+}
+
+.card-header.bg-success {
+    background-color: var(--accent-blue) !important;
+    color: var(--white) !important;
+}
+
+.card-header.bg-warning {
+    background-color: var(--light-blue) !important;
+    color: var(--white) !important;
+}
+
+/* Statistics Cards - Blue theme */
+.card.text-white.bg-info {
+    background-color: var(--secondary-blue) !important;
+}
+
+.card.text-white.bg-success {
+    background-color: var(--accent-blue) !important;
+}
+
+.card.text-white.bg-primary {
+    background-color: var(--primary-blue) !important;
+}
+
+/* Table Styling */
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--white);
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--light-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    background-color: var(--off-white);
+    color: var(--dark-gray);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+    cursor: pointer;
+}
+
+.table-light {
+    background-color: var(--off-white);
+}
+
+.table-secondary {
+    background-color: var(--light-gray);
+}
+
+/* Button Enhancements - Blue theme */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.2);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.btn-info {
+    background-color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+.btn-info:hover {
+    background-color: var(--light-blue);
+    border-color: var(--light-blue);
+}
+
+.btn-success {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.btn-success:hover {
+    background-color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+.btn-outline-primary {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-outline-info {
+    color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+.btn-outline-info:hover {
+    background-color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+    color: var(--white);
+}
+
+.btn-outline-success {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background-color: var(--medium-gray);
+    border-color: var(--medium-gray);
+}
+
+.btn-group .btn {
+    margin: 0 2px;
+}
+
+/* Badge Styling - Blue theme */
+.badge {
+    padding: 0.4em 0.7em;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.badge.bg-warning {
+    background-color: var(--light-blue) !important;
+    color: var(--white) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--accent-blue) !important;
+    color: var(--white) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-blue) !important;
+    color: var(--white) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--secondary-blue) !important;
+    color: var(--white) !important;
+}
+
+/* Alert Styling - Blue theme */
+.alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(30, 58, 138, 0.05);
+}
+
+.alert-info {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary-blue);
+    border-left: 4px solid var(--secondary-blue);
+}
+
+.alert-success {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary-blue);
+    border-left: 4px solid var(--accent-blue);
+}
+
+.alert-warning {
+    background-color: rgba(96, 165, 250, 0.1);
+    color: var(--primary-blue);
+    border-left: 4px solid var(--light-blue);
+}
+
+/* Form Styling */
+.form-control, .form-select {
+    border-radius: 6px;
+    border: 1px solid var(--light-gray);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--dark-gray);
+}
+
+/* Stats Cards on Dashboard */
+.card.text-white .card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card.text-white .card-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Text colors */
+.text-primary {
+    color: var(--primary-blue) !important;
+}
+
+.text-muted {
+    color: var(--medium-gray) !important;
+}
+
+.text-success {
+    color: var(--accent-blue) !important;
+}
+
+.text-info {
+    color: var(--secondary-blue) !important;
+}
+
+.text-warning {
+    color: var(--light-blue) !important;
+}
+
+/* Border colors */
+.border-primary {
+    border-color: var(--primary-blue) !important;
+}
+
+.border-info {
+    border-color: var(--secondary-blue) !important;
+}
+
+.border-success {
+    border-color: var(--accent-blue) !important;
+}
+
+.border-warning {
+    border-color: var(--light-blue) !important;
+}
+
+/* Background colors */
+.bg-light {
+    background-color: var(--off-white) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-blue) !important;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .table-responsive {
+        border-radius: 8px;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn {
+        margin: 2px 0;
+        width: 100%;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--secondary-blue);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--medium-gray);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-gray);
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .btn, footer, .alert {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid var(--light-gray) !important;
+    }
+}
+
+/* Comparison Layout Improvements */
+.comparison-section {
+    padding: 1rem;
+    background-color: var(--white);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* Merged RFQ Table Input Fields */
+.table input.form-control-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Status Badge Animation */
+.badge {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Help and Info Cards */
+.card.border-info, .card.border-warning, .card.border-success {
+    border-width: 2px !important;
+}
+
+/* Icon Spacing */
+.bi {
+    vertical-align: -0.125em;
+}
+
+/* Empty State Styling */
+.text-center i.display-1 {
+    opacity: 0.3;
+    color: var(--secondary-blue);
+}
+
+/* Form Validation Styling */
+.was-validated .form-control:valid {
+    border-color: var(--accent-blue);
+}
+
+.was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+/* Hover Effects for Interactive Elements */
+a.card:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Statistics Cards Hover Effect */
+.card.text-white:hover {
+    opacity: 0.95;
+}
+
+/* Input Group Styling */
+.input-group-text {
+    background-color: var(--off-white);
+    border: 1px solid var(--light-gray);
+    font-weight: 500;
+}
+
+/* Modal Enhancements */
+.modal-content {
+    border-radius: 10px;
+    border: none;
+}
+
+.modal-header {
+    border-radius: 10px 10px 0 0;
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Success Message Animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-dismissible {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Display enhancements */
+.display-5, .display-6 {
+    color: var(--primary-blue);
+}
+
+.lead {
+    color: var(--medium-gray);
+}
+
+/* Shadow utilities */
+.shadow-sm {
+    box-shadow: 0 2px 4px rgba(30, 58, 138, 0.08) !important;
+}
+
+.shadow {
+    box-shadow: 0 4px 6px rgba(30, 58, 138, 0.1) !important;
+}
+
+/* Table warning row */
+.table-warning {
+    background-color: rgba(96, 165, 250, 0.1) !important;
+}
+
+/* Card border colors update */
+.card.border-primary {
+    border-color: var(--primary-blue) !important;
+}
+
+.card.border-info {
+    border-color: var(--secondary-blue) !important;
+}
+
+.card.border-success {
+    border-color: var(--accent-blue) !important;
+}

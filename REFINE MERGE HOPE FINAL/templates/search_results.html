@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - RFQ Smart Merge System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-6 fw-bold text-primary">
+            <i class="bi bi-search"></i> Search Results
+        </h1>
+        <p class="lead text-muted">
+            Search query: <strong>"{{ query }}"</strong>
+            {% if job_cards %}
+            - Found {{ job_cards|length }} result(s)
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- Search Again -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form action="{{ url_for('search') }}" method="get" class="row g-3">
+            <div class="col-md-10">
+                <input type="text" 
+                       class="form-control" 
+                       name="query" 
+                       placeholder="Search by job card number, customer name, or vehicle model..." 
+                       value="{{ query }}"
+                       required>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Search Results -->
+{% if job_cards %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-list-ul"></i> Matching Job Cards</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Job Card #</th>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job_card in job_cards %}
+                    <tr>
+                        <td><strong>{{ job_card['job_card_number'] }}</strong></td>
+                        <td>{{ job_card['customer_name'] }}</td>
+                        <td>{{ job_card['vehicle_model'] }}</td>
+                        <td>{{ job_card['date_created'] }}</td>
+                        <td>
+                            {% if job_card['status'] == 'Pending' %}
+                                <span class="badge bg-warning text-dark">
+                                    <i class="bi bi-hourglass-split"></i> {{ job_card['status'] }}
+                                </span>
+                            {% elif job_card['status'] == 'Ready To Merge' %}
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> {{ job_card['status'] }}
+                                </span>
+                            {% elif job_card['status'] == 'Finalized' %}
+                                <span class="badge bg-primary">
+                                    <i class="bi bi-clipboard-check"></i> {{ job_card['status'] }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                {% if job_card['status'] == 'Pending' %}
+                                    <a href="{{ url_for('mechanic_rfq', job_card_id=job_card['id']) }}" 
+                                       class="btn btn-sm btn-outline-primary" 
+                                       title="Mechanic RFQ">
+                                        <i class="bi bi-wrench"></i>
+                                    </a>
+                                    <a href="{{ url_for('spare_parts_rfq', job_card_id=job_card['id']) }}" 
+                                       class="btn btn-sm btn-outline-info" 
+                                       title="Spare Parts RFQ">
+                                        <i class="bi bi-box-seam"></i>
+                                    </a>
+                                    <a href="{{ url_for('merge_rfq', job_card_id=job_card['id']) }}" 
+                                       class="btn btn-sm btn-outline-success" 
+                                       title="Merge RFQs">
+                                        <i class="bi bi-arrows-collapse"></i>
+                                    </a>
+                                {% elif job_card['status'] == 'Ready To Merge' %}
+                                    <a href="{{ url_for('view_merged_rfq', job_card_id=job_card['id']) }}" 
+                                       class="btn btn-sm btn-success" 
+                                       title="View Merged RFQ">
+                                        <i class="bi bi-eye"></i> View Merged
+                                    </a>
+                                {% elif job_card['status'] == 'Finalized' %}
+                                    <a href="{{ url_for('view_merged_rfq', job_card_id=job_card['id']) }}" 
+                                       class="btn btn-sm btn-primary" 
+                                       title="View Final RFQ">
+                                        <i class="bi bi-file-earmark-check"></i> View Final
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card shadow-sm">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-search display-1 text-muted"></i>
+        <h3 class="mt-3">No Results Found</h3>
+        <p class="text-muted">
+            No job cards match your search query "<strong>{{ query }}</strong>".
+        </p>
+        <div class="mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary me-2">
+                <i class="bi bi-house-door"></i> Back to Dashboard
+            </a>
+            <a href="{{ url_for('create_job_card') }}" class="btn btn-outline-primary">
+                <i class="bi bi-plus-circle"></i> Create New Job Card
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Search Tips -->
+<div class="card border-info mt-4">
+    <div class="card-header bg-info text-white">
+        <h6 class="mb-0"><i class="bi bi-lightbulb"></i> Search Tips</h6>
+    </div>
+    <div class="card-body">
+        <ul class="mb-0">
+            <li>Search by <strong>Job Card Number</strong> (e.g., #2025-0111)</li>
+            <li>Search by <strong>Customer Name</strong> (e.g., Marcus Tan)</li>
+            <li>Search by <strong>Vehicle Model</strong> (e.g., Honda CBR150R)</li>
+            <li>Partial matches are supported - try searching with just part of the text</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
